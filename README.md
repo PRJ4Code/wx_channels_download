@@ -2,7 +2,7 @@
 
 体积小、使用简单，支持 Windows 和 macOS 的微信视频号视频下载工具。启动后自动配置代理并注入下载按钮，在视频号页面即可一键下载视频。
 
-本项目基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 二次开发，并补充了批量下载功能。
+本项目基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 二次开发，并修复了批量下载功能。
 
 ## 功能特性
 
