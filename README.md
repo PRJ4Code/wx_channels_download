@@ -2,10 +2,13 @@
 
 体积小、使用简单，支持 Windows 和 macOS 的微信视频号视频下载工具。启动后自动配置代理并注入下载按钮，在视频号页面即可一键下载视频。
 
+本项目基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 二次开发，并补充了批量下载功能。
+
 ## 功能特性
 
 - **开箱即用**：单文件可执行程序，首次运行自动安装根证书并启动代理服务
 - **页面内下载**：在微信视频号页面注入下载按钮，支持首页推荐、视频详情页及悬浮兜底按钮
+- **批量下载**：在作者详情页一键获取该作者的全部视频并批量创建下载任务，支持任务队列与中断创建
 - **多清晰度选择**：默认下载当前播放清晰度，也可在菜单中切换其他质量
 - **下载记录**：下载完成后在页面顶部显示已下载文件
 - **跨平台**：支持 Windows x86_64、macOS（Intel / Apple Silicon）和 Linux
@@ -79,6 +82,16 @@ sudo ./wx_video_download
 
 下载按钮默认下载当前播放的视频质量，可在下拉菜单中选择其他清晰度。
 
+## 批量下载
+
+在作者详情页会插入「批量下载」按钮，点击后会获取该作者的所有视频并创建下载任务。任务不会同时全部开始，而是按队列每次执行 3 个任务，其余任务保持 `wait` 状态依次执行。
+
+| 批量下载按钮 | 下载列表 |
+| --- | --- |
+| ![批量下载按钮](./docs/assets/batch_downloading1.png) | ![下载列表](./docs/assets/batch_downloading2.png) |
+
+批量下载过程中支持中断任务创建；下载记录可在下载列表面板查看，并支持筛选、暂停/开始全部及批量删除。
+
 ## 常见问题
 
 - [没有下载按钮 / 按钮注入失败](./docs/faq/button_inject_failed.md)
@@ -93,6 +106,7 @@ sudo ./wx_video_download
 
 - [配置说明](./docs/config/)
 - [下载文件名模板](./docs/feature/filename.md)
+- [批量下载作者所有视频](./docs/feature/wxchannels/batch.md)
 - [下载钩子](./docs/feature/download-hooks.md)
 - [长视频处理](./docs/feature/long-video.md)
 - [本地 API](./docs/feature/api.md)
@@ -132,6 +146,8 @@ go run main.go
 ```
 
 ## 鸣谢
+
+本项目基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 二次开发，感谢原作者及所有贡献者。
 
 前端解密部分参考自
 <br>
