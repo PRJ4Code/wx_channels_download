@@ -1,3 +1,7 @@
+function option(label, value) {
+  return new Timeless.vm.SelectItemCore({ label, value });
+}
+
 function normalize_job(raw) {
   const source = raw && typeof raw === "object" ? raw : {};
   const accounts = Array.isArray(source.accounts)
@@ -73,6 +77,7 @@ export function WXChannelsBatchViewModel(props) {
   const accounts_text_ = ref("");
   const download_dir_ = ref("");
   const sequential_ = ref(true);
+  const existing_action_ = ref("skip");
   const job_ = ref(null);
   const submitting_ = ref(false);
   const cancelling_ = ref(false);
@@ -156,6 +161,19 @@ export function WXChannelsBatchViewModel(props) {
       checked: true,
       onChange(checked) {
         sequential_.as(Boolean(checked));
+      },
+    }),
+    select_existing_action$: new Timeless.vm.SelectCore({
+      defaultValue: "skip",
+      position: "item-aligned",
+      options: [
+        option("跳过已存在（默认）", "skip"),
+        option("覆盖已存在", "overwrite"),
+        option("重复下载", "duplicate"),
+        option("遇到已存在时报错", "error"),
+      ],
+      onChange(value) {
+        existing_action_.as(value || "skip");
       },
     }),
     btn_submit$: new Timeless.vm.ButtonCore({
@@ -308,7 +326,7 @@ export function WXChannelsBatchViewModel(props) {
       text,
       download_dir: String(download_dir_.value || "").trim(),
       sequential: Boolean(sequential_.value),
-      existing_action: "skip",
+      existing_action: String(existing_action_.value || "skip"),
     };
     submitting_.as(true);
     try {

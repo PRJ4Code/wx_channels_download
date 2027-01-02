@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button, Checkbox, FilePicker, Input, Textarea } from "../dmui.js";
+import { Alert, AlertDescription, AlertTitle, Button, Checkbox, FilePicker, Input, Select, Textarea } from "../dmui.js";
 import { WXChannelsBatchViewModel } from "./wxchannels_batch.model.js";
 
 function account_display_name(account) {
@@ -64,6 +64,17 @@ function WXChannelsBatchForm(props) {
           type: "text",
           autocomplete: "off",
           "aria-label": "下载目录",
+        },
+      }),
+    ]),
+    View({ class: "wx-batch-field wx-batch-existing-action" }, [
+      View({ class: "wx-batch-label" }, ["已存在相同任务或文件时"]),
+      Select({
+        store: vm$.ui.select_existing_action$,
+        class: "wx-batch-existing-action-select",
+        attributes: {
+          n: "wx-batch-existing-action-select",
+          "aria-label": "已存在相同任务或文件时的处理方式",
         },
       }),
     ]),

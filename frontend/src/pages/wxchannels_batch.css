@@ -82,6 +82,14 @@
   font-weight: var(--dm-font-weight-medium, 500);
 }
 
+.wx-batch-existing-action {
+  max-width: 320px;
+}
+
+.wx-batch-existing-action-select {
+  width: 100%;
+}
+
 .wx-batch-options {
   display: flex;
   align-items: center;
