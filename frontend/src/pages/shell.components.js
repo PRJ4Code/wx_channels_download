@@ -1,4 +1,4 @@
-import { Tag, Tooltip } from "../dmui.js";
+import { Input, Tag, Tooltip } from "../dmui.js";
 const Timeless = window.Timeless;
 
 if (!Timeless) {
@@ -733,6 +733,110 @@ function MCPSettingsDetails(props) {
   });
 }
 
+function DownloadSettingsPanel(props) {
+  var model = props.model;
+  var fields = [
+    {
+      label: "最大并发任务数",
+      description: "同时运行的下载任务数量上限，默认 3",
+      store: model.ui.input_max_running$,
+      name: "settings-download-max-running-input",
+    },
+    {
+      label: "资源并发数",
+      description: "所有运行任务可同时下载的资源数量上限，默认 100",
+      store: model.ui.input_resource_concurrency$,
+      name: "settings-download-resource-concurrency-input",
+    },
+    {
+      label: "分段并发数",
+      description: "单个资源可同时下载的分段数量上限，默认 10",
+      store: model.ui.input_segment_concurrency$,
+      name: "settings-download-segment-concurrency-input",
+    },
+    {
+      label: "连接并发数",
+      description: "所有下载任务的连接数上限，0 表示自动计算",
+      store: model.ui.input_connection_concurrency$,
+      name: "settings-download-connection-concurrency-input",
+    },
+  ];
+  return View({ class: "settings-dialog__panel-inner" }, [
+    View({ class: "settings-dialog__panel-header" }, [
+      View({}, [
+        View({ class: "settings-dialog__panel-title" }, ["下载"]),
+        View({ class: "settings-dialog__panel-description" }, [
+          "调整下载并发数，保存后应用会自动重启以应用新配置。",
+        ]),
+      ]),
+    ]),
+    Show({
+      when: Timeless.computed(model.state.loading, Boolean),
+      ok() {
+        return View({ class: "settings-download-loading" }, ["正在读取配置..."]);
+      },
+    }),
+    View(
+      { class: "settings-download-form" },
+      fields.map(function (field) {
+        return View({ class: "settings-download-field" }, [
+          View({ class: "settings-download-field__copy" }, [
+            View({ class: "settings-download-field__label" }, [field.label]),
+            View({ class: "settings-download-field__desc" }, [
+              field.description,
+            ]),
+          ]),
+          Input({
+            store: field.store,
+            class: "settings-download-field__input",
+            rootClass: "settings-download-field__input-root",
+            attributes: {
+              n: field.name,
+              type: "text",
+              inputmode: "numeric",
+            },
+          }),
+        ]);
+      }),
+    ),
+    Show({
+      when: Timeless.computed(model.state.error, Boolean),
+      ok() {
+        return View(
+          {
+            class:
+              "settings-download-feedback settings-download-feedback--error",
+            attributes: { n: "settings-download-error" },
+          },
+          [model.state.error],
+        );
+      },
+    }),
+    Show({
+      when: Timeless.computed(model.state.message, Boolean),
+      ok() {
+        return View(
+          {
+            class:
+              "settings-download-feedback settings-download-feedback--success",
+            attributes: { n: "settings-download-message" },
+          },
+          [model.state.message],
+        );
+      },
+    }),
+    View({ class: "settings-download-actions" }, [
+      Button(
+        {
+          store: model.ui.save_button$,
+          attributes: { n: "settings-download-save-action", type: "button" },
+        },
+        ["保存并重启"],
+      ),
+    ]),
+  ]);
+}
+
 export function SettingsDialog(props) {
   return Dialog(
     {
@@ -785,6 +889,30 @@ export function SettingsDialog(props) {
               [
                 Timeless.Icon({ name: "file-lock", size: 17 }),
                 View({ as: "span" }, ["证书"]),
+              ],
+            ),
+            Button(
+              {
+                store: props.download_menu_button,
+                class: Timeless.classNames([
+                  "dm-button--sidebar-nav",
+                  Timeless.computed(props.section, function (section) {
+                    return section === "download" ? "is-active" : null;
+                  }),
+                ]),
+                attributes: {
+                  n: "settings-download-menu-action",
+                  "aria-current": Timeless.computed(
+                    props.section,
+                    function (section) {
+                      return section === "download" ? "page" : undefined;
+                    },
+                  ),
+                },
+              },
+              [
+                Timeless.Icon({ name: "download", size: 17 }),
+                View({ as: "span" }, ["下载"]),
               ],
             ),
             Button(
@@ -928,6 +1056,14 @@ export function SettingsDialog(props) {
                   },
                 }),
               ]);
+            },
+          }),
+          Show({
+            when: Timeless.computed(props.section, function (section) {
+              return section === "download";
+            }),
+            ok() {
+              return DownloadSettingsPanel({ model: props.download_model });
             },
           }),
           Show({

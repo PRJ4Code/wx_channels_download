@@ -65,7 +65,7 @@ download:
   maxRunning: 3
 ```
 
-同时运行的下载任务数量上限，默认 `3`。
+同时运行的下载任务数量上限，默认 `3`。也可以在管理页面「设置 → 下载」中调整，保存后应用会自动重启生效。
 
 ## Default action when a task exists
 

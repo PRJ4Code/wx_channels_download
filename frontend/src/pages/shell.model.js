@@ -544,6 +544,183 @@ function create_mcp_settings_model(client) {
   };
 }
 
+function create_download_settings_model(client) {
+  const loading_ = ref(false);
+  const saving_ = ref(false);
+  const error_ = ref("");
+  const message_ = ref("");
+  const fields = [
+    {
+      key: "download.maxRunning",
+      default_value: "3",
+      min: 1,
+      label: "最大并发任务数",
+    },
+    {
+      key: "download.resourceConcurrency",
+      default_value: "100",
+      min: 1,
+      label: "资源并发数",
+    },
+    {
+      key: "download.segmentConcurrency",
+      default_value: "10",
+      min: 1,
+      label: "分段并发数",
+    },
+    {
+      key: "download.connectionConcurrency",
+      default_value: "0",
+      min: 0,
+      label: "连接并发数",
+    },
+  ];
+  const inputs = {};
+  fields.forEach(function (field) {
+    inputs[field.key] = new Timeless.vm.InputCore({
+      defaultValue: field.default_value,
+      allowClear: false,
+      onChange(_value) {
+        error_.as("");
+        message_.as("");
+      },
+    });
+  });
+  const config_request = new Timeless.kit.RequestCore(
+    function () {
+      return window.request.get("/api/config");
+    },
+    { client: client },
+  );
+  const config_update_request = new Timeless.kit.RequestCore(
+    function (values) {
+      return window.request.post("/api/config", { values: values });
+    },
+    { client: client },
+  );
+  let load_sequence = 0;
+
+  async function load() {
+    const sequence = ++load_sequence;
+    loading_.as(true);
+    error_.as("");
+    message_.as("");
+    const result = await config_request.run();
+    if (sequence !== load_sequence) return result;
+    loading_.as(false);
+    if (result.error) {
+      error_.as(result.error.message || String(result.error));
+      return result;
+    }
+    const list = (result.data && result.data.fields) || [];
+    const by_key = new Map();
+    list.forEach(function (field) {
+      if (field && field.key) by_key.set(field.key, field);
+    });
+    fields.forEach(function (field) {
+      const entry = by_key.get(field.key);
+      let value = field.default_value;
+      if (entry) {
+        if (entry.value !== undefined && entry.value !== null && entry.value !== "") {
+          value = entry.value;
+        } else if (
+          entry.effective_value !== undefined &&
+          entry.effective_value !== null &&
+          entry.effective_value !== ""
+        ) {
+          value = entry.effective_value;
+        } else if (entry.default !== undefined && entry.default !== null) {
+          value = entry.default;
+        }
+      }
+      inputs[field.key].setValue(String(value), { silence: true });
+    });
+    return result;
+  }
+
+  async function save() {
+    if (saving_.value || loading_.value) return null;
+    error_.as("");
+    message_.as("");
+    const values = {};
+    for (const field of fields) {
+      const raw = String(inputs[field.key].value === undefined || inputs[field.key].value === null ? "" : inputs[field.key].value).trim();
+      if (!/^\d+$/.test(raw)) {
+        error_.as(field.label + " 必须是整数");
+        return null;
+      }
+      const parsed = Number(raw);
+      if (!Number.isInteger(parsed) || parsed < field.min) {
+        error_.as(field.label + " 不能小于 " + field.min);
+        return null;
+      }
+      values[field.key] = parsed;
+    }
+    saving_.as(true);
+    const result = await config_update_request.run(values);
+    saving_.as(false);
+    if (result.error) {
+      error_.as(result.error.message || String(result.error));
+      return result;
+    }
+    const data = result.data || {};
+    if (data.changed === false) {
+      message_.as("配置未发生变化");
+    } else {
+      message_.as("配置已保存，应用正在自动重启以应用新配置");
+    }
+    return result;
+  }
+
+  const ui = {
+    input_max_running$: inputs["download.maxRunning"],
+    input_resource_concurrency$: inputs["download.resourceConcurrency"],
+    input_segment_concurrency$: inputs["download.segmentConcurrency"],
+    input_connection_concurrency$: inputs["download.connectionConcurrency"],
+    save_button$: new Timeless.vm.ButtonCore({
+      variant: "primary",
+      size: "sm",
+      onClick: save,
+    }),
+  };
+  const unlistens = [
+    saving_.subscribe({
+      onChange(value) {
+        ui.save_button$.setLoading(Boolean(value));
+      },
+    }),
+  ];
+
+  function destroy() {
+    load_sequence += 1;
+    if (typeof config_request.destroy === "function") config_request.destroy();
+    if (typeof config_update_request.destroy === "function") {
+      config_update_request.destroy();
+    }
+    unlistens.forEach(function (unlisten) {
+      if (typeof unlisten === "function") unlisten();
+    });
+    Object.values(ui).forEach(function (store) {
+      if (store && typeof store.destroy === "function") store.destroy();
+    });
+  }
+
+  return {
+    state: {
+      loading: loading_,
+      saving: saving_,
+      error: error_,
+      message: message_,
+    },
+    ui: ui,
+    methods: {
+      load: load,
+      save: save,
+      destroy: destroy,
+    },
+  };
+}
+
 export function ShellViewModel(props) {
   const menu_configs = [
     { title: "下载", name: "root.shell.download", icon: "download" },
@@ -572,6 +749,7 @@ export function ShellViewModel(props) {
     currentVersion: String(window.config.version || "").trim(),
   });
   const mcp_settings$ = create_mcp_settings_model(props.client);
+  const download_settings$ = create_download_settings_model(props.client);
   const certificate_ = Timeless.ref(null);
   const certificate_loading_ = Timeless.ref(false);
   const certificate_error_ = Timeless.ref("");
@@ -644,6 +822,13 @@ export function ShellViewModel(props) {
           return load_certificate();
         }
         return null;
+      },
+    }),
+    download_menu_button$: new Timeless.vm.ButtonCore({
+      variant: "ghost",
+      onClick() {
+        settings_section_.as("download");
+        return download_settings$.methods.load();
       },
     }),
     about_menu_button$: new Timeless.vm.ButtonCore({
@@ -734,6 +919,7 @@ export function ShellViewModel(props) {
       if (typeof store.destroy === "function") store.destroy();
     });
     mcp_settings$.methods.destroy();
+    download_settings$.methods.destroy();
     update$.methods.destroy();
     menu$.destroy();
   }
@@ -749,6 +935,7 @@ export function ShellViewModel(props) {
     },
     ui,
     models: {
+      download: download_settings$,
       mcp: mcp_settings$,
       menu: menu$,
       update: update$,

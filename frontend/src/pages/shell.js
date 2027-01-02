@@ -174,6 +174,8 @@ export default function SiderLayoutView(props) {
         loading: model.state.certificate_loading,
         error: model.state.certificate_error,
         certificate_menu_button: model.ui.certificate_menu_button$,
+        download_menu_button: model.ui.download_menu_button$,
+        download_model: model.models.download,
         mcp_menu_button: model.ui.mcp_menu_button$,
         about_menu_button: model.ui.about_menu_button$,
         mcp_model: model.models.mcp,
