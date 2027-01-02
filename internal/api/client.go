@@ -31,17 +31,18 @@ type APIClient struct {
 	claw_client *clawreq.Client
 
 	// Services
-	account_service             *services.AccountService
-	content_service             *services.ContentService
-	browse_history_service      *services.BrowseService
-	download_task_service       *services.DownloadTaskService
-	fs_service                  *services.FSService
-	scraper_job_service         *services.ScraperJobService
-	application_update_service  *services.ApplicationUpdateService
-	application_restart_service *services.ApplicationRestartService
-	bridge_service              *services.BridgeService
-	certificate_service         *services.CertificateService
-	mcp_service                 *services.MCPService
+	account_service                  *services.AccountService
+	content_service                  *services.ContentService
+	browse_history_service           *services.BrowseService
+	download_task_service            *services.DownloadTaskService
+	fs_service                       *services.FSService
+	scraper_job_service              *services.ScraperJobService
+	application_update_service       *services.ApplicationUpdateService
+	application_restart_service      *services.ApplicationRestartService
+	bridge_service                   *services.BridgeService
+	certificate_service              *services.CertificateService
+	mcp_service                      *services.MCPService
+	wxchannels_account_batch_service *services.WXChannelsAccountBatchService
 }
 
 func NewAPIClient(
@@ -74,25 +75,26 @@ func NewAPIClient(
 	)
 
 	api_client := &APIClient{
-		cfg:                         cfg,
-		engine:                      engine,
-		db:                          db,
-		logger:                      &logger,
-		static_assets:               static_assets,
-		download_task_broadcaster:   download_task_broadcaster,
-		event_publisher:             event_publisher,
-		runtime_status_service:      runtime_status_service,
-		account_service:             account_service,
-		content_service:             content_service,
-		browse_history_service:      browse_history_service,
-		fs_service:                  fs_service,
-		scraper_job_service:         scraper_job_service,
-		application_update_service:  application_update_service,
-		application_restart_service: application_restart_service,
-		download_task_service:       download_task_service,
-		bridge_service:              bridge_service,
-		certificate_service:         certificate_service,
-		mcp_service:                 mcp_service,
+		cfg:                              cfg,
+		engine:                           engine,
+		db:                               db,
+		logger:                           &logger,
+		static_assets:                    static_assets,
+		download_task_broadcaster:        download_task_broadcaster,
+		event_publisher:                  event_publisher,
+		runtime_status_service:           runtime_status_service,
+		account_service:                  account_service,
+		content_service:                  content_service,
+		browse_history_service:           browse_history_service,
+		fs_service:                       fs_service,
+		scraper_job_service:              scraper_job_service,
+		application_update_service:       application_update_service,
+		application_restart_service:      application_restart_service,
+		download_task_service:            download_task_service,
+		bridge_service:                   bridge_service,
+		certificate_service:              certificate_service,
+		mcp_service:                      mcp_service,
+		wxchannels_account_batch_service: services.NewWXChannelsAccountBatchService(download_task_service, &logger),
 	}
 
 	// // Set file transfer helper Channels auto-download callback
@@ -132,6 +134,9 @@ func (c *APIClient) service_statuses_map() map[string]string {
 
 func (c *APIClient) Stop() error {
 	v1_task_bridge.close_all()
+	if c.wxchannels_account_batch_service != nil {
+		c.wxchannels_account_batch_service.CancelAll()
+	}
 	return nil
 }
 

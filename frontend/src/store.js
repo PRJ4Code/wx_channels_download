@@ -232,6 +232,14 @@ const routes_configure = {
         component: lazy("src/pages/account.js", "src/pages/account.css"),
         // options: animated_route_options,
       },
+      wxchannels_batch: {
+        title: "账号批量下载",
+        pathname: "/wxchannels_batch",
+        component: lazy(
+          "src/pages/wxchannels_batch.js",
+          "src/pages/wxchannels_batch.css",
+        ),
+      },
       logs: {
         title: "日志",
         pathname: "/logs",
