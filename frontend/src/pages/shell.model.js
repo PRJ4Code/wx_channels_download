@@ -555,6 +555,11 @@ export function ShellViewModel(props) {
       icon: "history",
     },
     { title: "账号", name: "root.shell.account", icon: "user" },
+    {
+      title: "账号批量",
+      name: "root.shell.wxchannels_batch",
+      icon: "download",
+    },
     // { title: "日志", name: "root.shell.logs", icon: "user" },
   ];
   const menu$ = Timeless.kit.RouteMenusModel({

@@ -1,0 +1,189 @@
+.wx-batch-page {
+  height: 100vh;
+  min-height: 0;
+  overflow: auto;
+}
+
+.wx-batch-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-4);
+  max-width: 980px;
+}
+
+.wx-batch-panel,
+.wx-batch-job {
+  padding: var(--dm-space-5);
+}
+
+.wx-batch-heading {
+  margin-bottom: var(--dm-space-4);
+}
+
+.wx-batch-title {
+  font-size: var(--dm-font-size-xl, 20px);
+  font-weight: var(--dm-font-weight-semibold, 600);
+}
+
+.wx-batch-description,
+.wx-batch-hint,
+.wx-batch-account-username,
+.wx-batch-job-id {
+  margin-top: var(--dm-space-1);
+  color: var(--dm-content-muted);
+  font-size: var(--dm-font-size-sm, 13px);
+}
+
+.wx-batch-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-3);
+}
+
+.wx-batch-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-1);
+}
+
+.wx-batch-label {
+  font-size: var(--dm-font-size-sm, 13px);
+  font-weight: var(--dm-font-weight-semibold, 600);
+}
+
+.wx-batch-file-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dm-space-3);
+}
+
+.wx-batch-file-input {
+  font-size: var(--dm-font-size-sm, 13px);
+}
+
+.wx-batch-options {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.wx-batch-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+}
+
+.wx-batch-alert {
+  margin-top: var(--dm-space-4);
+}
+
+.wx-batch-job-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dm-space-3);
+  flex-wrap: wrap;
+}
+
+.wx-batch-job-title {
+  font-size: var(--dm-font-size-lg, 16px);
+  font-weight: var(--dm-font-weight-semibold, 600);
+}
+
+.wx-batch-job-summary-row {
+  margin-top: var(--dm-space-3);
+}
+
+.wx-batch-job-status {
+  font-weight: var(--dm-font-weight-semibold, 600);
+}
+
+.wx-batch-job-summary {
+  margin-top: var(--dm-space-1);
+  color: var(--dm-content-muted);
+  font-size: var(--dm-font-size-sm, 13px);
+}
+
+.wx-batch-error {
+  margin-top: var(--dm-space-3);
+  padding: var(--dm-space-2) var(--dm-space-3);
+  border-radius: var(--dm-radius-md, 6px);
+  background: var(--dm-color-danger-soft, rgba(220, 38, 38, 0.1));
+  color: var(--dm-color-danger, #b91c1c);
+  font-size: var(--dm-font-size-sm, 13px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wx-batch-account-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--dm-space-4);
+  border: var(--dm-border-width, 1px) solid var(--dm-content-border);
+  border-radius: var(--dm-radius-lg, 8px);
+  overflow: hidden;
+}
+
+.wx-batch-account-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-1);
+  padding: var(--dm-space-3);
+}
+
+.wx-batch-account-row + .wx-batch-account-row {
+  border-top: var(--dm-border-width, 1px) solid var(--dm-content-border);
+}
+
+.wx-batch-account-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+}
+
+.wx-batch-account-name {
+  font-weight: var(--dm-font-weight-semibold, 600);
+}
+
+.wx-batch-account-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+  font-size: var(--dm-font-size-sm, 13px);
+}
+
+.wx-batch-account-status {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--dm-content-panel-soft, rgba(127, 127, 127, 0.12));
+}
+
+.wx-batch-account-status-completed {
+  color: var(--dm-color-success, #15803d);
+  background: var(--dm-color-success-soft, rgba(21, 128, 61, 0.12));
+}
+
+.wx-batch-account-status-failed {
+  color: var(--dm-color-danger, #b91c1c);
+  background: var(--dm-color-danger-soft, rgba(220, 38, 38, 0.1));
+}
+
+.wx-batch-account-status-running {
+  color: var(--dm-color-primary, #2563eb);
+  background: var(--dm-color-primary-soft, rgba(37, 99, 235, 0.12));
+}
+
+.wx-batch-account-stage,
+.wx-batch-account-stats {
+  color: var(--dm-content-muted);
+}
+
+.wx-batch-account-error {
+  color: var(--dm-color-danger, #b91c1c);
+  font-size: var(--dm-font-size-sm, 13px);
+  overflow-wrap: anywhere;
+}
