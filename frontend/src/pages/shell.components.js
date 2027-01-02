@@ -737,6 +737,13 @@ function DownloadSettingsPanel(props) {
   var model = props.model;
   var fields = [
     {
+      label: "下载目录",
+      description: "下载文件的保存位置，支持 %UserDownloads% 等变量；视频号作品会自动按账号创建子目录",
+      store: model.ui.input_download_dir$,
+      name: "settings-download-dir-input",
+      path: true,
+    },
+    {
       label: "最大并发任务数",
       description: "同时运行的下载任务数量上限，默认 3",
       store: model.ui.input_max_running$,
@@ -789,7 +796,9 @@ function DownloadSettingsPanel(props) {
           Input({
             store: field.store,
             class: "settings-download-field__input",
-            rootClass: "settings-download-field__input-root",
+            rootClass: field.path
+              ? "settings-download-field__input-root settings-download-field__input-root--path"
+              : "settings-download-field__input-root",
             attributes: {
               n: field.name,
               type: "text",

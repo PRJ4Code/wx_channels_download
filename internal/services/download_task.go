@@ -414,6 +414,9 @@ func (s *DownloadTaskService) PrepareTask(body CreateDownloadTaskBody) (*Prepare
 			return nil, fmt.Errorf("资源 %s 没有下载端点", ri.Resource.Name)
 		}
 	}
+	if folder := account_download_folder(info); folder != "" {
+		save_dir = filepath.Join(save_dir, folder)
+	}
 
 	resources := make([]ResourceDetail, 0, len(resource_infos))
 	total_endpoints := 0
@@ -512,6 +515,70 @@ func (s *DownloadTaskService) PrepareTaskByURL(body CreateDownloadTaskByURLBody)
 		ResourceCount: 1,
 		EndpointCount: 1,
 	}, nil
+}
+
+// account_download_folder returns the per-account subdirectory name for
+// platforms whose content belongs to an author account (currently wxchannels).
+// It returns an empty string when no account folder should be applied.
+func account_download_folder(info *adapter.DownloadTaskResult) string {
+	if info == nil || info.Account == nil {
+		return ""
+	}
+	if strings.TrimSpace(info.Account.PlatformId) != "wxchannels" {
+		return ""
+	}
+	name := strings.TrimSpace(info.Account.Nickname)
+	if name == "" {
+		name = strings.TrimSpace(info.Account.ExternalId)
+	}
+	if name == "" {
+		return ""
+	}
+	return sanitize_account_folder_name(name)
+}
+
+func sanitize_account_folder_name(name string) string {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return ""
+	}
+	var b strings.Builder
+	for _, r := range name {
+		switch r {
+		case '<', '>', ':', '"', '/', '\\', '|', '?', '*':
+			b.WriteRune('_')
+		default:
+			if r < 32 {
+				b.WriteRune('_')
+			} else {
+				b.WriteRune(r)
+			}
+		}
+	}
+	folder := strings.Trim(b.String(), " .")
+	if folder == "" || folder == "." || folder == ".." {
+		return ""
+	}
+	upper := strings.ToUpper(folder)
+	base := upper
+	if idx := strings.IndexByte(base, '.'); idx >= 0 {
+		base = base[:idx]
+	}
+	reserved := base == "CON" || base == "PRN" || base == "AUX" || base == "NUL"
+	if !reserved && len(base) == 4 && (strings.HasPrefix(base, "COM") || strings.HasPrefix(base, "LPT")) {
+		reserved = base[3] >= '1' && base[3] <= '9'
+	}
+	if reserved {
+		folder = "_" + folder
+	}
+	runes := []rune(folder)
+	if len(runes) > 80 {
+		folder = strings.TrimRight(string(runes[:80]), " .")
+	}
+	if folder == "" {
+		return ""
+	}
+	return folder
 }
 
 // CreateTask creates a single platform download task.
@@ -685,6 +752,10 @@ func (s *DownloadTaskService) CreateTask(body CreateDownloadTaskBody) (result *C
 			return nil, fmt.Errorf("资源 %s 没有下载端点", ri.Resource.Name)
 		}
 		endpoint_count += len(ri.Endpoints)
+	}
+
+	if folder := account_download_folder(info); folder != "" {
+		save_dir = filepath.Join(save_dir, folder)
 	}
 
 	task_name := info.Task.Name

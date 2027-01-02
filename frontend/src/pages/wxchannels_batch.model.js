@@ -151,7 +151,7 @@ export function WXChannelsBatchViewModel(props) {
     }),
     input_download_dir$: new Timeless.vm.InputCore({
       defaultValue: "",
-      placeholder: "留空使用应用配置的下载目录",
+      placeholder: "留空使用设置中的下载目录；每个账号会自动创建同名子目录",
       allowClear: true,
       onChange(value) {
         download_dir_.as(String(value || ""));

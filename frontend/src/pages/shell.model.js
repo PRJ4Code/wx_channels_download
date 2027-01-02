@@ -551,6 +551,13 @@ function create_download_settings_model(client) {
   const message_ = ref("");
   const fields = [
     {
+      key: "download.dir",
+      default_value: "%UserDownloads%",
+      kind: "path",
+      min: 0,
+      label: "下载目录",
+    },
+    {
       key: "download.maxRunning",
       default_value: "3",
       min: 1,
@@ -645,6 +652,14 @@ function create_download_settings_model(client) {
     const values = {};
     for (const field of fields) {
       const raw = String(inputs[field.key].value === undefined || inputs[field.key].value === null ? "" : inputs[field.key].value).trim();
+      if (field.kind === "path") {
+        if (!raw) {
+          error_.as(field.label + " 不能为空");
+          return null;
+        }
+        values[field.key] = raw;
+        continue;
+      }
       if (!/^\d+$/.test(raw)) {
         error_.as(field.label + " 必须是整数");
         return null;
@@ -673,6 +688,7 @@ function create_download_settings_model(client) {
   }
 
   const ui = {
+    input_download_dir$: inputs["download.dir"],
     input_max_running$: inputs["download.maxRunning"],
     input_resource_concurrency$: inputs["download.resourceConcurrency"],
     input_segment_concurrency$: inputs["download.segmentConcurrency"],

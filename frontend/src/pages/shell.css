@@ -1437,6 +1437,11 @@
   flex: 0 0 112px;
 }
 
+.settings-download-field__input-root--path {
+  width: 260px;
+  flex: 0 0 260px;
+}
+
 .settings-download-field__input {
   text-align: right;
 }
