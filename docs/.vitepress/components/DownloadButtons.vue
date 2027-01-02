@@ -4,7 +4,7 @@
     <div v-if="!data" class="fallback">
       <p>无法获取最新版本信息，请前往 GitHub Releases 页面下载：</p>
       <a
-        href="https://github.com/ltaoo/wx_channels_download/releases"
+        href="https://github.com/PRJ4Code/wechat-channels-download-helper/releases"
         target="_blank"
         class="fallback-link"
       >

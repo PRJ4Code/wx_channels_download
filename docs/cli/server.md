@@ -9,7 +9,7 @@ title: 服务器模式
 ## 用法
 
 ```sh
-wx_video_download server
+wechat-channels-download-helper server
 ```
 
 服务以前台方式运行，终端退出后服务也会关闭。
@@ -17,13 +17,13 @@ wx_video_download server
 ### 查看服务状态
 
 ```sh
-wx_video_download server status
+wechat-channels-download-helper server status
 ```
 
 ### 停止服务
 
 ```sh
-wx_video_download server stop
+wechat-channels-download-helper server stop
 ```
 
 也可以在运行服务的终端按 `Ctrl+C`。
@@ -31,5 +31,5 @@ wx_video_download server stop
 ### 重启服务
 
 ```sh
-wx_video_download server restart
+wechat-channels-download-helper server restart
 ```

@@ -9,7 +9,7 @@ title: 更新命令
 ## 用法
 
 ```sh
-wx_video_download update
+wechat-channels-download-helper update
 ```
 
 ## 说明

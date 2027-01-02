@@ -13,13 +13,13 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 
-const issuesUrl = 'https://github.com/ltaoo/wx_channels_download/issues'
+const issuesUrl = 'https://github.com/PRJ4Code/wechat-channels-download-helper/issues'
 const items = ref([])
 const loaded = ref(false)
 
 async function load() {
   try {
-    const res = await fetch('https://api.github.com/repos/ltaoo/wx_channels_download/issues?state=open&per_page=5', {
+    const res = await fetch('https://api.github.com/repos/PRJ4Code/wechat-channels-download-helper/issues?state=open&per_page=5', {
       headers: { Accept: 'application/vnd.github+json' }
     })
     const data = await res.json()

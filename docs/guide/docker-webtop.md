@@ -1,12 +1,12 @@
 # Docker image
 
-Docker 镜像包含 WeChat、SunnyNet 系统根证书、Linux `wx_video_download` 二进制和
+Docker 镜像包含 WeChat、SunnyNet 系统根证书、Linux `wechat-channels-download-helper` 二进制和
 自动启动脚本。
 
 默认发布镜像：
 
 ```text
-ghcr.io/ltaoo/wx_video_download:v260607
+ghcr.io/ltaoo/wechat-channels-download-helper:v260607
 ```
 
 使用已发布镜像时，不需要自己准备 `WeChatLinux_arm64.deb`。deb 只用于本地构建或调试
@@ -15,7 +15,7 @@ Docker 镜像。
 可以先检查镜像是否可拉取：
 
 ```bash
-docker pull ghcr.io/ltaoo/wx_video_download:v260607
+docker pull ghcr.io/ltaoo/wechat-channels-download-helper:v260607
 ```
 
 如果提示 `denied`，说明镜像还没有发布、GHCR 包是私有的，或当前 Docker 没有登录
@@ -40,7 +40,7 @@ NAME=wx_download_test WEB_PORT=3100 bash build/run-webtop-container.sh
 ```
 
 打开 `http://127.0.0.1:3000` 进入桌面。WeChat 会自动启动，
-`wx_video_download` 会在可见终端窗口中前台运行，方便直接观察日志。
+`wechat-channels-download-helper` 会在可见终端窗口中前台运行，方便直接观察日志。
 
 ## 手动 docker run 示例
 
@@ -58,7 +58,7 @@ docker run -d \
   -e RESOLUTION=1920x1080x24 \
   -p 3000:3000 \
   -v /config:/config \
-  ghcr.io/ltaoo/wx_video_download:v260607
+  ghcr.io/ltaoo/wechat-channels-download-helper:v260607
 ```
 
 ## 多账号多开
@@ -72,7 +72,7 @@ docker run -d \
   Linux 环境。
 - 同一个 WeChat 账号重建或升级容器时，继续使用同一个 `CONFIG_DIR` 和
   `CONTAINER_HOSTNAME`，不要并发启动两份相同账号的数据目录。
-- `/config` 目录里保存 WeChat 用户数据、`wx_video_download` 配置、系统
+- `/config` 目录里保存 WeChat 用户数据、`wechat-channels-download-helper` 配置、系统
   `machine-id` 和 hostname。删除或更换这些数据会让 WeChat 看到一个新的 Linux
   环境。
 - 不要在账号已经登录后，把一个账号的 `/config` 复制给另一个账号使用。如果需要模板，
@@ -153,7 +153,7 @@ bash build/build-webtop-image.sh
 
 ```bash
 WECHAT_DEB=/path/to/WeChatLinux_arm64.deb \
-IMAGE=wx_video_download:v260607 \
+IMAGE=wechat-channels-download-helper:v260607 \
 bash build/build-webtop-image.sh
 ```
 
@@ -168,10 +168,10 @@ bash build/build-webtop-image.sh
 使用本地构建镜像启动：
 
 ```bash
-IMAGE=wx_video_download:v260607 bash build/run-webtop-container.sh
+IMAGE=wechat-channels-download-helper:v260607 bash build/run-webtop-container.sh
 ```
 
-手动启动本地镜像时，把镜像名改成 `wx_video_download:v260607` 即可：
+手动启动本地镜像时，把镜像名改成 `wechat-channels-download-helper:v260607` 即可：
 
 ```bash
 docker run -d \
@@ -187,7 +187,7 @@ docker run -d \
   -e RESOLUTION=1920x1080x24 \
   -p 3000:3000 \
   -v /config:/config \
-  wx_video_download:v260607
+  wechat-channels-download-helper:v260607
 ```
 
 ## Apple Silicon M4 / M5 视频号播放崩溃
@@ -220,21 +220,21 @@ docker exec -u abc wx_download bash -c '
 
 ## 持久化文件
 
-- `/config/wx_video_download/config.yaml`
-- `/config/wx_video_download/app.log`
+- `/config/wechat-channels-download-helper/config.yaml`
+- `/config/wechat-channels-download-helper/app.log`
 - `/config/.wx_identity/machine-id`
 - `/config/.wx_identity/hostname`
-- `/config/logs/wx_video_download.out.log`
-- `/config/logs/wx_video_download_terminal.log`
+- `/config/logs/wechat-channels-download-helper.out.log`
+- `/config/logs/wechat-channels-download-helper_terminal.log`
 - `/config/logs/wechat.log`
 - `/config/Downloads`
 
 ## 常用运行参数
 
-- `IMAGE=ghcr.io/ltaoo/wx_video_download:v260607`
+- `IMAGE=ghcr.io/ltaoo/wechat-channels-download-helper:v260607`
 - `WECHAT_AUTOSTART=false`
 - `WX_VIDEO_AUTOSTART=false`
-- `WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH=/config/wx_video_download/config.yaml`
+- `WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH=/config/wechat-channels-download-helper/config.yaml`
 - `CONFIG_DIR=/host/path`
 - `CONTAINER_HOSTNAME=wx-linux`
 - `WEB_PORT=3100`
@@ -244,7 +244,7 @@ docker exec -u abc wx_download bash -c '
 
 ```bash
 docker exec -it wxaccount1 wx-status
-docker exec -it wxaccount1 tail -f /config/logs/wx_video_download.out.log
+docker exec -it wxaccount1 tail -f /config/logs/wechat-channels-download-helper.out.log
 docker exec -it wxaccount1 tail -f /config/logs/wechat.log
 ```
 

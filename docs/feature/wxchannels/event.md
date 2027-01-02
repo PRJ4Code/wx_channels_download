@@ -69,7 +69,7 @@ stop();
 
 监听器不会自动重放已经发生的事件，事件总线也不会等待异步回调完成。应在全局脚本加载时注册监听，并在异步回调中处理请求错误。
 
-视频和规范化下载数据的结构见 [channels.d.ts](https://github.com/ltaoo/wx_channels_download/blob/main/pkg/scraper/wxchannels/inject/channels.d.ts)，通用日志参数见 [utils.d.ts](https://github.com/ltaoo/wx_channels_download/blob/main/frontend/inject/utils.d.ts)。这些文件没有完整声明所有事件方法，触发参数以 [channels.events.js](https://github.com/ltaoo/wx_channels_download/blob/main/pkg/scraper/wxchannels/inject/channels.events.js)、[LiteApp 运行时](https://github.com/ltaoo/wx_channels_download/blob/main/pkg/scraper/wxchannels/inject/runtime.js)和[页面事件总线](https://github.com/ltaoo/wx_channels_download/blob/main/frontend/inject/eventbus.js)的实现为准。
+视频和规范化下载数据的结构见 [channels.d.ts](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/pkg/scraper/wxchannels/inject/channels.d.ts)，通用日志参数见 [utils.d.ts](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/frontend/inject/utils.d.ts)。这些文件没有完整声明所有事件方法，触发参数以 [channels.events.js](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/pkg/scraper/wxchannels/inject/channels.events.js)、[LiteApp 运行时](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/pkg/scraper/wxchannels/inject/runtime.js)和[页面事件总线](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/frontend/inject/eventbus.js)的实现为准。
 
 ## 打印访问过的视频
 
@@ -148,4 +148,4 @@ func main() {
 
 收到的 `feed` 是原始视频对象，不能假设其顶层已经包含 `url` 和 `key`。需要规范化下载信息时，可以在页面回调中使用 `WXU.format_feed(feed)`；返回 `null` 表示不支持该数据形态。普通视频的规范化结果包含 `url` 和 `key`，图文则通过 `files` 提供图片列表。
 
-实际下载与解密的前端实现位于 [channels.utils.js](https://github.com/ltaoo/wx_channels_download/blob/main/pkg/scraper/wxchannels/inject/channels.utils.js)，后端下载流程位于 [internal/services/download_task.go](https://github.com/ltaoo/wx_channels_download/blob/main/internal/services/download_task.go)。
+实际下载与解密的前端实现位于 [channels.utils.js](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/pkg/scraper/wxchannels/inject/channels.utils.js)，后端下载流程位于 [internal/services/download_task.go](https://github.com/PRJ4Code/wechat-channels-download-helper/blob/main/internal/services/download_task.go)。

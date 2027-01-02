@@ -9,7 +9,7 @@ title: 自定义菜单
 
 ## 增加「下载视频和封面」
 
-在和 `wx_video_download.exe` 相同目录下增加一个 `global.js` 文件，内容如下
+在和 `wechat-channels-download-helper.exe` 相同目录下增加一个 `global.js` 文件，内容如下
 
 ```js
 // global.js

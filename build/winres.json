@@ -10,10 +10,10 @@
     "#1": {
       "0409": {
         "identity": {
-          "name": "wx_video_download",
+          "name": "wechat-channels-download-helper",
           "version": "1.0.0"
         },
-        "description": "视频号视频下载工具",
+        "description": "微信视频号下载助手",
         "minimum-os": "win7",
         "execution-level": "as invoker",
         "ui-access": false,
@@ -40,16 +40,16 @@
         },
         "info": {
           "0409": {
-            "Comments": "视频号视频下载工具",
+            "Comments": "微信视频号下载助手",
             "CompanyName": "com.funzm",
-            "FileDescription": "视频号视频下载工具",
+            "FileDescription": "微信视频号下载助手",
             "FileVersion": "1.0.0.0",
-            "InternalName": "wx_video_download",
+            "InternalName": "wechat-channels-download-helper",
             "LegalCopyright": "Copyright © 2024",
             "LegalTrademarks": "",
-            "OriginalFilename": "wx_video_download.exe",
+            "OriginalFilename": "wechat-channels-download-helper.exe",
             "PrivateBuild": "",
-            "ProductName": "视频号视频下载工具",
+            "ProductName": "wechat-channels-download-helper",
             "ProductVersion": "1.0.0.0",
             "SpecialBuild": ""
           }

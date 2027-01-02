@@ -16,7 +16,7 @@ fi
 : "${SERVER_PORT:=22}"
 : "${SERVER_DIR:?Need to set SERVER_DIR in .env}"
 
-BINARY_NAME="wx_video_download"
+BINARY_NAME="wechat-channels-download-helper"
 PID_FILE="${BINARY_NAME}.pid"
 BUILD_IMAGE="${SERVER_BUILD_IMAGE:-golang:1.20-bullseye}"
 SERVER_HOST="${SERVER_HOST#http://}"

@@ -137,7 +137,7 @@ func stop_server() bool {
 }
 
 func server_pidfile_path() string {
-	return filepath.Join(server_state_dir(), "wx_video_download.pid")
+	return filepath.Join(server_state_dir(), "wechat-channels-download-helper.pid")
 }
 
 func server_state_dir() string {

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WX_HOME="${WX_VIDEO_HOME:-/config/wx_video_download}"
-WX_SEED_HOME="${WX_VIDEO_SEED_HOME:-/usr/local/share/wx_video_download}"
+WX_HOME="${WX_VIDEO_HOME:-/config/wechat-channels-download-helper}"
+WX_SEED_HOME="${WX_VIDEO_SEED_HOME:-/usr/local/share/wechat-channels-download-helper}"
 WX_CONFIG="${WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH:-${WX_HOME}/config.yaml}"
 LOG_DIR="${WX_LOG_DIR:-/config/logs}"
-PID_FILE="${WX_HOME}/wx_video_download.pid"
-LOG_FILE="${LOG_DIR}/wx_video_download.out.log"
-WX_BIN="${WX_HOME}/wx_video_download"
+PID_FILE="${WX_HOME}/wechat-channels-download-helper.pid"
+LOG_FILE="${LOG_DIR}/wechat-channels-download-helper.out.log"
+WX_BIN="${WX_HOME}/wechat-channels-download-helper"
 RUN_AS_ROOT="${WX_VIDEO_RUN_AS_ROOT:-auto}"
 
 ENABLE_LOG="${ENABLE_LOG:-${WX_ENABLE_LOG:-false}}"
@@ -18,8 +18,8 @@ export DISPLAY="${DISPLAY:-:1}"
 
 mkdir -p "$WX_HOME" "$LOG_DIR" /config/Downloads
 
-if [ -f "${WX_SEED_HOME}/wx_video_download" ] && [ ! -f "$WX_BIN" ]; then
-    cp "${WX_SEED_HOME}/wx_video_download" "$WX_BIN"
+if [ -f "${WX_SEED_HOME}/wechat-channels-download-helper" ] && [ ! -f "$WX_BIN" ]; then
+    cp "${WX_SEED_HOME}/wechat-channels-download-helper" "$WX_BIN"
     chmod +x "$WX_BIN"
 fi
 
@@ -58,7 +58,7 @@ if [ "$(id -u)" -eq 0 ] && [ "$RUN_AS_ROOT" != "true" ] && id abc >/dev/null 2>&
 fi
 
 if pgrep -af "^${WX_BIN}( |$)" >/dev/null 2>&1; then
-    echo "wx_video_download is already running."
+    echo "wechat-channels-download-helper is already running."
     if [ "$ENABLE_LOG" = "true" ] || [ "$ENABLE_LOG" = "1" ]; then
         if [ -f "$LOG_FILE" ]; then
             echo "Showing logs."
@@ -116,6 +116,6 @@ set -e
 
 cleanup
 echo
-echo "wx_video_download exited with status ${status}."
+echo "wechat-channels-download-helper exited with status ${status}."
 read -r -p "Press Enter to close this terminal..." _ || true
 exit "$status"

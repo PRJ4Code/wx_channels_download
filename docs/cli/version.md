@@ -9,5 +9,5 @@ title: 查看版本
 ## 用法
 
 ```sh
-wx_video_download version
+wechat-channels-download-helper version
 ```

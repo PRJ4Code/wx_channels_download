@@ -9,11 +9,11 @@ Usage:
 
 Examples:
   bash build/dockertest.sh 26061402
-  bash build/dockertest.sh ghcr.io/ltaoo/wx_video_download:v260614
-  IMAGE=ghcr.io/ltaoo/wx_video_download:v260614 bash build/dockertest.sh
+  bash build/dockertest.sh ghcr.io/ltaoo/wechat-channels-download-helper:v260614
+  IMAGE=ghcr.io/ltaoo/wechat-channels-download-helper:v260614 bash build/dockertest.sh
 
 Environment:
-  IMAGE                Full image name. Defaults to wx_video_download:<version>.
+  IMAGE                Full image name. Defaults to wechat-channels-download-helper:<version>.
   NAME                 Container name. Defaults to wx_download_test_<version>.
   CONFIG_DIR           Host config directory. Defaults to ./wxchannelsdata/<NAME>.
   WEB_PORT             Host web desktop port. Defaults to 3000.
@@ -40,7 +40,7 @@ if [ -z "${IMAGE:-}" ] && [ -z "$VERSION" ]; then
     exit 1
 fi
 
-IMAGE="${IMAGE:-wx_video_download:${VERSION}}"
+IMAGE="${IMAGE:-wechat-channels-download-helper:${VERSION}}"
 SAFE_VERSION="${VERSION:-custom}"
 SAFE_VERSION="${SAFE_VERSION//[^a-zA-Z0-9_.-]/_}"
 NAME="${NAME:-wx_download_test_${SAFE_VERSION}}"

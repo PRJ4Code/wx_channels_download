@@ -71,7 +71,7 @@ OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 package_zip() {
     local binary_path="$1"
     local platform_name="$2"
-    local archive_prefix="${3:-wx_video_download}"
+    local archive_prefix="${3:-wechat-channels-download-helper}"
     local binary_name
     local archive_name
     local archive_path
@@ -102,7 +102,7 @@ package_zip() {
 }
 
 build_windows() {
-    local binary_path="$OUTPUT_DIR/wx_video_download_windows_x86_64.exe"
+    local binary_path="$OUTPUT_DIR/wechat-channels-download-helper_windows_x86_64.exe"
 
     echo "Building Windows x86_64..."
     CGO_ENABLED=0 GOOS=windows GOARCH=amd64 bash "$SCRIPT_DIR/build-go.sh" -trimpath -tags "with_gvisor,embed_inject,sqlite_only,embed_frontend_inject" -ldflags="-s -w -X main.Mode=release" -o "$binary_path"
@@ -111,8 +111,8 @@ build_windows() {
 }
 
 build_windows_sunnynet() {
-    local built_binary="$(pwd)/wx_video_download_sunnynet.exe"
-    local binary_path="$OUTPUT_DIR/wx_video_download_sunnynet.exe"
+    local built_binary="$(pwd)/wechat-channels-download-helper_sunnynet.exe"
+    local binary_path="$OUTPUT_DIR/wechat-channels-download-helper_sunnynet.exe"
 
     echo "Building Windows SunnyNet version..."
     go mod vendor
@@ -144,13 +144,13 @@ build_windows_sunnynet() {
             CGO_ENABLED=1 CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ \
             GOOS=windows GOARCH=amd64 \
             bash build/build-go.sh -mod=vendor -tags "sunnynet,embed_inject,embed_frontend_inject" -ldflags "-s -w -X main.Mode=release -extldflags \"-static\"" \
-            -o wx_video_download_sunnynet.exe .
+            -o wechat-channels-download-helper_sunnynet.exe .
         '
     if [[ "$built_binary" != "$binary_path" ]]; then
         mv "$built_binary" "$binary_path"
     fi
     echo "Done: $binary_path"
-    package_zip "$binary_path" "windows_x86_64" "wx_video_download_sunnynet"
+    package_zip "$binary_path" "windows_x86_64" "wechat-channels-download-helper_sunnynet"
 }
 
 build_macos_target() {
@@ -171,10 +171,10 @@ build_macos() {
     machine_arch="$(uname -m)"
     case "$machine_arch" in
         arm64|aarch64)
-            build_macos_target "arm64" "arm64" "wx_video_download_macos"
+            build_macos_target "arm64" "arm64" "wechat-channels-download-helper_macos"
             ;;
         x86_64|amd64)
-            build_macos_target "amd64" "x86_64" "wx_video_download_macos"
+            build_macos_target "amd64" "x86_64" "wechat-channels-download-helper_macos"
             ;;
         *)
             echo "Unsupported macOS architecture: $machine_arch"
@@ -184,15 +184,15 @@ build_macos() {
 }
 
 build_macos_x86_64() {
-    build_macos_target "amd64" "x86_64" "wx_video_download_macos"
+    build_macos_target "amd64" "x86_64" "wechat-channels-download-helper_macos"
 }
 
 build_macos_arm64() {
-    build_macos_target "arm64" "arm64" "wx_video_download_macos_arm64"
+    build_macos_target "arm64" "arm64" "wechat-channels-download-helper_macos_arm64"
 }
 
 build_linux() {
-    local binary_path="$OUTPUT_DIR/wx_video_download_linux"
+    local binary_path="$OUTPUT_DIR/wechat-channels-download-helper_linux"
 
     echo "Building Linux x86_64..."
     CGO_ENABLED=1 GOOS=linux GOARCH=amd64 bash "$SCRIPT_DIR/build-go.sh" -trimpath -tags "embed_inject,sqlite_only,embed_frontend_inject" -ldflags="-s -w -X main.Mode=release" -o "$binary_path"
@@ -201,7 +201,7 @@ build_linux() {
 }
 
 build_linux_arm64() {
-    local binary_path="$OUTPUT_DIR/wx_video_download_linux_arm64"
+    local binary_path="$OUTPUT_DIR/wechat-channels-download-helper_linux_arm64"
 
     echo "Building Linux arm64..."
     CGO_ENABLED=1 GOOS=linux GOARCH=arm64 bash "$SCRIPT_DIR/build-go.sh" -trimpath -tags "embed_inject,sqlite_only,embed_frontend_inject" -ldflags="-s -w -X main.Mode=release" -o "$binary_path"

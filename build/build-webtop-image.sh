@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${IMAGE:-wx_video_download:v260607}"
+IMAGE="${IMAGE:-wechat-channels-download-helper:v260607}"
 WECHAT_DEB="${WECHAT_DEB:-/Users/litao/Downloads/WeChatLinux_arm64.deb}"
 TARGETARCH="${TARGETARCH:-arm64}"
 PLATFORM="${PLATFORM:-linux/${TARGETARCH}}"
@@ -42,12 +42,12 @@ if [ -n "$GLOBAL_SCRIPT" ] && [ ! -f "$GLOBAL_SCRIPT" ]; then
     exit 1
 fi
 
-echo "Building wx_video_download for ${PLATFORM}..."
+echo "Building wechat-channels-download-helper for ${PLATFORM}..."
 (
     cd "$ROOT_DIR"
     env GOCACHE="$GOCACHE" CGO_ENABLED=0 GOOS=linux GOARCH="$TARGETARCH" \
         bash build/build-go.sh -trimpath -tags "with_gvisor,sqlite_only,embed_frontend_inject" -ldflags="-s -w -X main.Mode=release" \
-        -o "$BUILD_DIR/wx_video_download" .
+        -o "$BUILD_DIR/wechat-channels-download-helper" .
 )
 
 cp "$ROOT_DIR/docker/webtop/Dockerfile" "$BUILD_DIR/Dockerfile"

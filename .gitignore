@@ -7,7 +7,7 @@
 dist/
 vendor
 
-wx_video_download*
+wechat-channels-download-helper*
 wx_channel*
 scraper_examples/*
 !scraper_examples/*.go

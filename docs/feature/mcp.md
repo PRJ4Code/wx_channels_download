@@ -9,7 +9,7 @@ MCP（Model Context Protocol）让支持 MCP 的 AI 客户端以工具调用的�
 下载器支持两种接入方式：
 
 - **Streamable HTTP（推荐）**：使用主服务的 `/mcp` 端点。内置 MCP 直接访问当前进程中的数据库和运行时服务。
-- **stdio**：由 AI 客户端启动 `wx_video_download mcp` 子进程，再通过已经运行的下载器 API 完成操作。
+- **stdio**：由 AI 客户端启动 `wechat-channels-download-helper mcp` 子进程，再通过已经运行的下载器 API 完成操作。
 
 两种接入方式提供相同的 MCP 工具。需要更完整的 stdio 配置与视频号外部下载说明，可参阅 [MCP Server 命令行文档](/cli/mcp)。
 

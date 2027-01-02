@@ -186,7 +186,7 @@ func (c *Interceptor) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if is_local && (r.URL.Path == "/" || r.URL.Path == "") {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		fmt.Fprintf(w, `<html><head><meta charset="utf-8"><title>wx_channels_download</title><style>@media(prefers-color-scheme:dark){body{background:#3c3c3c;color:#e0e0e0}a{color:#7cb8ff}}</style></head><body><h1>Proxy service is running</h1><p><a href="/cert">Click to download the certificate</a></p></body></html>`)
+		fmt.Fprintf(w, `<html><head><meta charset="utf-8"><title>wechat-channels-download-helper</title><style>@media(prefers-color-scheme:dark){body{background:#3c3c3c;color:#e0e0e0}a{color:#7cb8ff}}</style></head><body><h1>Proxy service is running</h1><p><a href="/cert">Click to download the certificate</a></p></body></html>`)
 		return
 	}
 	// Loopback targets (for example the local API server on 127.0.0.1:2022)

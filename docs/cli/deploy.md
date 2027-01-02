@@ -9,7 +9,7 @@ title: 部署命令
 ## 用法
 
 ```sh
-wx_video_download deploy <command>
+wechat-channels-download-helper deploy <command>
 ```
 
 ## 前置条件
@@ -22,8 +22,8 @@ wx_video_download deploy <command>
 
 | 命令 | 说明 |
 |------|------|
-| `wx_video_download deploy mp` | 部署公众号 RSS/API Worker |
-| `wx_video_download deploy sph` | 部署视频号查询 Worker |
+| `wechat-channels-download-helper deploy mp` | 部署公众号 RSS/API Worker |
+| `wechat-channels-download-helper deploy sph` | 部署视频号查询 Worker |
 
 ## 通用配置
 
@@ -43,7 +43,7 @@ cloudflare:
 部署公众号 RSS/API 相关的 Cloudflare Worker。
 
 ```sh
-wx_video_download deploy mp
+wechat-channels-download-helper deploy mp
 ```
 
 ### 配置
@@ -95,7 +95,7 @@ mp:
 !!不要提供给外部使用，仅自己使用即可，有被限制使用 yuanbao 的风险!!
 
 ```sh
-wx_video_download deploy sph
+wechat-channels-download-helper deploy sph
 ```
 
 ### 配置

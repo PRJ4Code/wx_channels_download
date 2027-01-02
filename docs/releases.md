@@ -4,7 +4,7 @@ title: Releases
 
 # Releases
 
-最新发布页：<https://github.com/ltaoo/wx_channels_download/releases>
+最新发布页：<https://github.com/PRJ4Code/wechat-channels-download-helper/releases>
 
 ## v251122
 
@@ -45,8 +45,8 @@ proxy:
 典型命令：
 
 ```sh
-wx_video_download_xx uninstall
-wx_video_download_xx decrypt --filepath <绝对路径> --key <解密key>
+wechat-channels-download-helper_xx uninstall
+wechat-channels-download-helper_xx decrypt --filepath <绝对路径> --key <解密key>
 ```
 
 ## v250621
@@ -58,5 +58,5 @@ wx_video_download_xx decrypt --filepath <绝对路径> --key <解密key>
 示例：
 
 ```sh
-./wx_video_download_xx download --url "视频地址" --key 解密key --filename "文件名"
+./wechat-channels-download-helper_xx download --url "视频地址" --key 解密key --filename "文件名"
 ```

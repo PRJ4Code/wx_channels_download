@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${IMAGE:-ghcr.io/ltaoo/wx_video_download:v260607}"
+IMAGE="${IMAGE:-ghcr.io/ltaoo/wechat-channels-download-helper:v260607}"
 NAME="${NAME:-wx_download}"
 CONFIG_DIR="${CONFIG_DIR:-/config}"
 WEB_PORT="${WEB_PORT:-3000}"

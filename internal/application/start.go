@@ -40,7 +40,7 @@ func Start(cfg *config.Config) error {
 	defer stop()
 
 	fmt.Printf("\nv%v\n", cfg.Version)
-	fmt.Printf("Feedback/Issues https://github.com/ltaoo/wx_channels_download/issues\n\n")
+	fmt.Printf("Feedback/Issues https://github.com/PRJ4Code/wechat-channels-download-helper/issues\n\n")
 
 	proxy_enabled := cfg.GetBool("proxy.enabled")
 	if proxy_enabled {

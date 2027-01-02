@@ -13,7 +13,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository_owner }}/wx_video_download
+  IMAGE_NAME: ${{ github.repository_owner }}/wechat-channels-download-helper
   WECHAT_DEB_URL: https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb
 
 permissions:

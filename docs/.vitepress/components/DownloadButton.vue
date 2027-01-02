@@ -25,7 +25,7 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue'
 
-const releasePageUrl = 'https://github.com/ltaoo/wx_channels_download/releases'
+const releasePageUrl = 'https://github.com/PRJ4Code/wechat-channels-download-helper/releases'
 const buttonText = ref('下载最新版本')
 const statusText = ref('')
 const downloadUrl = ref('')
@@ -87,7 +87,7 @@ async function fetchLatest() {
     selectedOS.value = os
     buttonText.value = `下载 (${os})`
     statusText.value = '正在获取最新版本…'
-    const res = await fetch('https://api.github.com/repos/ltaoo/wx_channels_download/releases/latest', {
+    const res = await fetch('https://api.github.com/repos/PRJ4Code/wechat-channels-download-helper/releases/latest', {
       headers: { Accept: 'application/vnd.github+json' }
     })
     const data = await res.json()

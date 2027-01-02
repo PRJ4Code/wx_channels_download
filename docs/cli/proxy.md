@@ -9,7 +9,7 @@ title: 启动代理服务命令
 ## 用法
 
 ```sh
-wx_video_download --hostname 127.0.0.1 --port 2023 --debug
+wechat-channels-download-helper --hostname 127.0.0.1 --port 2023 --debug
 ```
 
 - `--hostname` 代理服务器主机名（默认 `127.0.0.1`）

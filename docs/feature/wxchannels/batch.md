@@ -40,7 +40,7 @@ title: 下载作者所有视频
 在下载器已启动的情况下，可以直接指定文本文件：
 
 ```sh
-wx_video_download batch --file accounts.txt
+wechat-channels-download-helper batch --file accounts.txt
 ```
 
 常用参数：
@@ -58,7 +58,7 @@ wx_video_download batch --file accounts.txt
 例如只下载每个账号的最新 5 个视频：
 
 ```sh
-wx_video_download batch -f accounts.txt --max-videos 5
+wechat-channels-download-helper batch -f accounts.txt --max-videos 5
 ```
 
 ## 行为说明

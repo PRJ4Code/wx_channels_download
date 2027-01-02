@@ -421,8 +421,8 @@ function AboutSettingsDetails(props) {
         }),
       ]),
       View({ class: "settings-about__identity" }, [
-        View({ class: "settings-about__eyebrow" }, ["微信视频号下载工具"]),
-        View({ class: "settings-about__name" }, ["wx_channels_download"]),
+        View({ class: "settings-about__eyebrow" }, ["微信视频号下载助手"]),
+        View({ class: "settings-about__name" }, ["wechat-channels-download-helper"]),
         View({ class: "settings-about__summary" }, [
           "在本机抓取、下载和管理内容。",
         ]),
@@ -438,7 +438,7 @@ function AboutSettingsDetails(props) {
       Link(
         {
           class: "settings-about__resource dm-focus-ring",
-          href: "https://github.com/ltaoo/wx_channels_download",
+          href: "https://github.com/PRJ4Code/wechat-channels-download-helper",
           target: "_blank",
           attributes: {
             rel: "noopener noreferrer",
@@ -452,7 +452,7 @@ function AboutSettingsDetails(props) {
           View({ class: "settings-about__resource-copy" }, [
             View({ class: "settings-about__resource-title" }, ["GitHub 仓库"]),
             View({ class: "settings-about__resource-url" }, [
-              "github.com/ltaoo/wx_channels_download",
+              "github.com/PRJ4Code/wechat-channels-download-helper",
             ]),
           ]),
           Timeless.Icon({ name: "external-link", size: 16 }),
@@ -461,7 +461,7 @@ function AboutSettingsDetails(props) {
       Link(
         {
           class: "settings-about__resource dm-focus-ring",
-          href: "https://ltaoo.github.io/wx_channels_download/guide/start.html",
+          href: "https://github.com/PRJ4Code/wechat-channels-download-helper/tree/main/docs",
           target: "_blank",
           attributes: {
             rel: "noopener noreferrer",
@@ -475,7 +475,7 @@ function AboutSettingsDetails(props) {
           View({ class: "settings-about__resource-copy" }, [
             View({ class: "settings-about__resource-title" }, ["使用文档"]),
             View({ class: "settings-about__resource-url" }, [
-              "ltaoo.github.io/wx_channels_download/guide/start.html",
+              "github.com/PRJ4Code/wechat-channels-download-helper/tree/main/docs",
             ]),
           ]),
           Timeless.Icon({ name: "external-link", size: 16 }),

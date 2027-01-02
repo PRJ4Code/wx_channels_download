@@ -12,7 +12,7 @@ title: 下载
 </div>
 </ClientOnly>
 
-下载对应平台的构建包：<https://github.com/ltaoo/wx_channels_download/releases>
+下载对应平台的构建包：<https://github.com/PRJ4Code/wechat-channels-download-helper/releases>
 
 
 ## 如何选择构建包
@@ -40,30 +40,30 @@ title: 下载
 
 ### Windows
 
-在 `Windows` 平台，解压后双击直接运行 `wx_video_download.exe` 即可，首次使用会自动安装证书并设置系统代理。
+在 `Windows` 平台，解压后双击直接运行 `wechat-channels-download-helper.exe` 即可，首次使用会自动安装证书并设置系统代理。
 
 ### macOS
 
-> 自 251213 之后，会对 `wx_video_download` 进行签名和公证，以避免 macOS 提示「文件不能打开」。但由于无法对二进制文件「钉证」，双击打开还会触发 `Gatekeeper` 保护，需要手动确认才能运行。
+> 自 251213 之后，会对 `wechat-channels-download-helper` 进行签名和公证，以避免 macOS 提示「文件不能打开」。但由于无法对二进制文件「钉证」，双击打开还会触发 `Gatekeeper` 保护，需要手动确认才能运行。
 
 > 但是通过命令行运行就完全不会触发任何的校验。
 
 > 260502 之后证书失效，需要完整按下面步骤执行。
 
-**首次打开需要使用 `sudo ./wx_video_download` 运行一次，后续双击打开即可。**
+**首次打开需要使用 `sudo ./wechat-channels-download-helper` 运行一次，后续双击打开即可。**
 
 如果有问题，按照下面步骤进行。
 
 #### 赋予执行权限
 
 ```sh
-chmod +x ./wx_video_download
+chmod +x ./wechat-channels-download-helper
 ```
 
 #### 以管理员身份运行
 
 ```sh
-sudo ./wx_video_download
+sudo ./wechat-channels-download-helper
 ```
 
 #### 允许来自未知来源的应用
@@ -72,18 +72,18 @@ sudo ./wx_video_download
 
 ![step1](../assets/enable_step1_macos.png)
 
-再次执行 `./wx_video_download`，可能出现下面窗口，选择 `Open Anyway`。
+再次执行 `./wechat-channels-download-helper`，可能出现下面窗口，选择 `Open Anyway`。
 
 ![step2](../assets/enable_step2_macos.png)
 
-只有首次打开需要经历上述步骤，之后可直接双击 `wx_video_download` 运行，无需繁琐步骤。
+只有首次打开需要经历上述步骤，之后可直接双击 `wechat-channels-download-helper` 运行，无需繁琐步骤。
 
 ### Linux
 
 在 `Linux` 平台，下载对应的 `linux` 构建包并解压后，先赋予执行权限：
 
 ```bash
-chmod +x ./wx_video_download
+chmod +x ./wechat-channels-download-helper
 ```
 
 然后修改同目录下的 `config.yaml`，启用 TUN 模式：
@@ -96,7 +96,7 @@ proxy:
 TUN 模式需要管理员权限，启动时请使用：
 
 ```bash
-sudo ./wx_video_download
+sudo ./wechat-channels-download-helper
 ```
 
 启动成功后，打开微信中的视频号页面即可下载。

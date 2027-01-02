@@ -65,7 +65,7 @@ update:
   sources:
     - type: github
       priority: 1
-      github_repo: ltaoo/wx_channels_download
+      github_repo: PRJ4Code/wechat-channels-download-helper
       github_token: ""
       manifest_url: ""
       self_url: ""
@@ -88,7 +88,7 @@ mp:
     protocol: "http"
     hostname: ""
     port: 80
-  refreshToken: "wx_channels_download"
+  refreshToken: "wechat-channels-download-helper"
   tokenFilepath: ""
   refreshSkipMinutes: 20
   maxWebsocketClients: 5
@@ -96,7 +96,7 @@ mp:
 cloudflare:
   accountId: ""
   apiToken: ""
-  refreshToken: "wx_channels_download"
+  refreshToken: "wechat-channels-download-helper"
   adminToken: ""
   workerName: "mp-rss-api"
   d1Name: "mp-rss-db"

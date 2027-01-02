@@ -1,10 +1,10 @@
 #!/usr/bin/with-contenv bash
 set -euo pipefail
 
-WX_HOME="${WX_VIDEO_HOME:-/config/wx_video_download}"
-WX_SEED_HOME="${WX_VIDEO_SEED_HOME:-/usr/local/share/wx_video_download}"
+WX_HOME="${WX_VIDEO_HOME:-/config/wechat-channels-download-helper}"
+WX_SEED_HOME="${WX_VIDEO_SEED_HOME:-/usr/local/share/wechat-channels-download-helper}"
 WX_CONFIG="${WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH:-${WX_HOME}/config.yaml}"
-WX_BIN="${WX_HOME}/wx_video_download"
+WX_BIN="${WX_HOME}/wechat-channels-download-helper"
 CERT_PATH="/usr/local/share/ca-certificates/SunnyNet.crt"
 
 run_as_abc() {
@@ -18,8 +18,8 @@ run_as_abc() {
 mkdir -p "$WX_HOME" /config/Downloads /config/logs /config/Desktop
 rm -f /config/Desktop/wx-manager.desktop /config/logs/wx-manager.log
 
-if [ -f "${WX_SEED_HOME}/wx_video_download" ] && ! cmp -s "${WX_SEED_HOME}/wx_video_download" "$WX_BIN"; then
-    cp "${WX_SEED_HOME}/wx_video_download" "$WX_BIN"
+if [ -f "${WX_SEED_HOME}/wechat-channels-download-helper" ] && ! cmp -s "${WX_SEED_HOME}/wechat-channels-download-helper" "$WX_BIN"; then
+    cp "${WX_SEED_HOME}/wechat-channels-download-helper" "$WX_BIN"
     chmod +x "$WX_BIN"
 fi
 

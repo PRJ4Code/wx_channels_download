@@ -171,7 +171,7 @@ func TestLogRotation_InPlaceTruncation_50MB(t *testing.T) {
 	}
 	defer os.RemoveAll(tmp_dir)
 
-	log_file := filepath.Join(tmp_dir, "wx_video_download.out.log")
+	log_file := filepath.Join(tmp_dir, "wechat-channels-download-helper.out.log")
 	// Simulate file reaching 50MB (52428800 bytes)
 	const max_bytes = int64(52428800)
 	dummy_data := make([]byte, 1024)

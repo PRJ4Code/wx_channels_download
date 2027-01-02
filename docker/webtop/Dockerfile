@@ -16,9 +16,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LC_ALL=zh_CN.UTF-8 \
     LIBGL_ALWAYS_SOFTWARE=1 \
     WX_IN_DOCKER=1 \
-    WX_VIDEO_HOME=/config/wx_video_download \
-    WX_VIDEO_SEED_HOME=/usr/local/share/wx_video_download \
-    WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH=/config/wx_video_download/config.yaml \
+    WX_VIDEO_HOME=/config/wechat-channels-download-helper \
+    WX_VIDEO_SEED_HOME=/usr/local/share/wechat-channels-download-helper \
+    WX_CHANNELS_DOWNLOAD_CONFIG_FILEPATH=/config/wechat-channels-download-helper/config.yaml \
     WECHAT_BIN=/usr/bin/wechat
 
 # Copy files that rarely change and are needed by the install step
@@ -83,16 +83,16 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 # Copy files that change on every release
-COPY wx_video_download /usr/local/share/wx_video_download/wx_video_download
-COPY config.yaml /usr/local/share/wx_video_download/config.yaml
-COPY global.js /usr/local/share/wx_video_download/global.js
+COPY wechat-channels-download-helper /usr/local/share/wechat-channels-download-helper/wechat-channels-download-helper
+COPY config.yaml /usr/local/share/wechat-channels-download-helper/config.yaml
+COPY global.js /usr/local/share/wechat-channels-download-helper/global.js
 
 RUN set -eux; \
-    sed -i '/^api:/,/^[^[:space:]]/s/^\(  hostname:[[:space:]]*\).*/\1"0.0.0.0"/' /usr/local/share/wx_video_download/config.yaml; \
-    sed -i '/^proxy:/,/^[^[:space:]]/s/^\(  hostname:[[:space:]]*\).*/\1"0.0.0.0"/' /usr/local/share/wx_video_download/config.yaml; \
-    sed -i '/^proxy:/,/^[^[:space:]]/s/^\(  tun:[[:space:]]*\).*/\1true/' /usr/local/share/wx_video_download/config.yaml; \
-    chmod +x /usr/local/share/wx_video_download/wx_video_download; \
-    setcap cap_net_admin,cap_net_raw+ep /usr/local/share/wx_video_download/wx_video_download || true
+    sed -i '/^api:/,/^[^[:space:]]/s/^\(  hostname:[[:space:]]*\).*/\1"0.0.0.0"/' /usr/local/share/wechat-channels-download-helper/config.yaml; \
+    sed -i '/^proxy:/,/^[^[:space:]]/s/^\(  hostname:[[:space:]]*\).*/\1"0.0.0.0"/' /usr/local/share/wechat-channels-download-helper/config.yaml; \
+    sed -i '/^proxy:/,/^[^[:space:]]/s/^\(  tun:[[:space:]]*\).*/\1true/' /usr/local/share/wechat-channels-download-helper/config.yaml; \
+    chmod +x /usr/local/share/wechat-channels-download-helper/wechat-channels-download-helper; \
+    setcap cap_net_admin,cap_net_raw+ep /usr/local/share/wechat-channels-download-helper/wechat-channels-download-helper || true
 
 COPY rootfs/ /
 RUN chmod +x /usr/local/bin/wx-* /custom-cont-init.d/*

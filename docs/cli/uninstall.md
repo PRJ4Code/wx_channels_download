@@ -9,7 +9,7 @@ title: 卸载根证书命令
 ## 用法
 
 ```sh
-wx_video_download uninstall
+wechat-channels-download-helper uninstall
 ```
 
 ## 说明

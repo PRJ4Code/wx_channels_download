@@ -24,7 +24,7 @@ import (
 	"wx_channel/pkg/hermes"
 )
 
-const update_repository = "ltaoo/wx_channels_download"
+const update_repository = "PRJ4Code/wechat-channels-download-helper"
 
 var apply_update_archive_fn = apply_update_archive_with_velo
 

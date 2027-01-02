@@ -100,8 +100,8 @@ Invoke-WebRequest -Uri http://127.0.0.1:2022/health
 以管理员身份运行 PowerShell 或命令提示符，执行：
 
 ```powershell
-netsh advfirewall firewall add rule name="wx_video_download_api" dir=in action=allow protocol=TCP localport=2022
-netsh advfirewall firewall add rule name="wx_video_download_proxy" dir=in action=allow protocol=TCP localport=2023
+netsh advfirewall firewall add rule name="wechat-channels-download-helper_api" dir=in action=allow protocol=TCP localport=2022
+netsh advfirewall firewall add rule name="wechat-channels-download-helper_proxy" dir=in action=allow protocol=TCP localport=2023
 ```
 
 **解决方案 C：允许程序通过防火墙**
@@ -109,7 +109,7 @@ netsh advfirewall firewall add rule name="wx_video_download_proxy" dir=in action
 1. 打开"Windows 安全中心" → "防火墙和网络保护"
 2. 点击"允许应用通过防火墙"
 3. 点击"更改设置" → "允许其他应用"
-4. 浏览并选择 `wx_video_download.exe`
+4. 浏览并选择 `wechat-channels-download-helper.exe`
 5. 确保"专用"和"公用"都勾选
 6. 点击"添加"
 
@@ -119,10 +119,10 @@ netsh advfirewall firewall add rule name="wx_video_download_proxy" dir=in action
 2. 点击左侧"入站规则"
 3. 点击右侧"新建规则"
 4. 选择"程序" → 下一步
-5. 浏览选择 `wx_video_download.exe` → 下一步
+5. 浏览选择 `wechat-channels-download-helper.exe` → 下一步
 6. 选择"允许连接" → 下一步
 7. 全部勾选（域、专用、公用）→ 下一步
-8. 输入名称"wx_video_download" → 完成
+8. 输入名称"wechat-channels-download-helper" → 完成
 
 ### 5. 检查 IPv4/IPv6 配置
 
@@ -159,12 +159,12 @@ netsh advfirewall firewall add rule name="wx_video_download_proxy" dir=in action
 1. 打开 360 安全卫士
 2. 点击"木马防火墙"或"防护中心"
 3. 找到"信任与阻止"或"白名单"
-4. 添加 `wx_video_download.exe` 到信任列表
+4. 添加 `wechat-channels-download-helper.exe` 到信任列表
 
 以腾讯电脑管家为例：
 1. 打开腾讯电脑管家
 2. 点击"病毒查杀" → "信任区"
-3. 添加 `wx_video_download.exe`
+3. 添加 `wechat-channels-download-helper.exe`
 
 **解决方案 B：临时关闭测试**
 
@@ -196,7 +196,7 @@ telnet 127.0.0.1 2023
 
 ### 方案 1：以管理员身份运行（推荐）
 
-右键点击 `wx_video_download.exe`，选择"以管理员身份运行"。
+右键点击 `wechat-channels-download-helper.exe`，选择"以管理员身份运行"。
 
 管理员权限可以避免某些防火墙和安全软件的拦截。
 
@@ -206,13 +206,13 @@ telnet 127.0.0.1 2023
 
 ```powershell
 # 以管理员身份运行
-netsh advfirewall firewall add rule name="wx_video_download_api" dir=in action=allow protocol=TCP localport=2022
-netsh advfirewall firewall add rule name="wx_video_download_proxy" dir=in action=allow protocol=TCP localport=2023
+netsh advfirewall firewall add rule name="wechat-channels-download-helper_api" dir=in action=allow protocol=TCP localport=2022
+netsh advfirewall firewall add rule name="wechat-channels-download-helper_proxy" dir=in action=allow protocol=TCP localport=2023
 ```
 
 ### 方案 3：将程序添加到安全软件白名单
 
-如果使用了 360、腾讯管家等安全软件，将 `wx_video_download.exe` 添加到信任列表。
+如果使用了 360、腾讯管家等安全软件，将 `wechat-channels-download-helper.exe` 添加到信任列表。
 
 ### 方案 4：修改监听地址（不推荐，仅测试用）
 

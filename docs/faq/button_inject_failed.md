@@ -96,7 +96,7 @@ lsof -nP -iTCP:2023 -sTCP:LISTEN
     Format-Table LocalAddress,LocalPort,OwningProcess
   Get-NetTCPConnection -RemotePort 2023 -ErrorAction Continue |
     Format-Table RemoteAddress,RemotePort,State,OwningProcess
-  Get-Process -Name 'WeChat*','Weixin*','wx_video_download*' -ErrorAction SilentlyContinue |
+  Get-Process -Name 'WeChat*','Weixin*','wechat-channels-download-helper*' -ErrorAction SilentlyContinue |
     Format-Table Id,ProcessName
 
   Write-Host "`n[3] 本地 API、代理服务和证书状态"
@@ -245,13 +245,13 @@ Issue [#587](https://github.com/ltaoo/wx_channels_download/issues/587) 有微信
 Windows PowerShell：
 
 ```powershell
-.\wx_video_download.exe --debug
+.\wechat-channels-download-helper.exe --debug
 ```
 
 macOS：
 
 ```sh
-./wx_video_download --debug
+./wechat-channels-download-helper --debug
 ```
 
 随后关闭并重新打开视频号窗口，复现一次。观察有无对应页面的拦截记录（当前源码例如 `match channels.weixin.qq.com`）、`[FRONTEND]` 报告或连接错误，结合前面的检查判断流量、注入或 API 连接在哪一步失败。不同版本日志文字可能不同，已看到拦截记录也不代表脚本一定执行成功。

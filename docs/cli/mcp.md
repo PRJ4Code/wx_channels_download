@@ -61,7 +61,7 @@ http://127.0.0.1:2022/mcp
 使用 stdio MCP 前先启动下载器：
 
 ```sh
-wx_video_download server
+wechat-channels-download-helper server
 ```
 
 再在 MCP 客户端中配置：
@@ -70,7 +70,7 @@ wx_video_download server
 {
   "mcpServers": {
     "dm": {
-      "command": "/absolute/path/to/wx_video_download",
+      "command": "/absolute/path/to/wechat-channels-download-helper",
       "args": ["mcp"]
     }
   }
@@ -83,7 +83,7 @@ wx_video_download server
 {
   "mcpServers": {
     "dm": {
-      "command": "/absolute/path/to/wx_video_download",
+      "command": "/absolute/path/to/wechat-channels-download-helper",
       "args": ["mcp", "--api-base-url", "http://127.0.0.1:2022"]
     }
   }

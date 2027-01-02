@@ -1,11 +1,11 @@
 ---
 layout: home
-title: wx_channels_download
+title: wechat-channels-download-helper
 ---
 
 <CustomHomeHero
   style="margin-top: 48px;"
-  name="微信视频号下载器"
+  name="微信视频号下载助手"
   tagline="一键下载视频号内容"
   startText="快速开始"
   startLink="/guide/start"

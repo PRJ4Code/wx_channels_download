@@ -39,7 +39,7 @@ async function fetchReleaseData() {
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
     const res = await fetch(
-      "https://api.github.com/repos/ltaoo/wx_channels_download/releases/latest",
+      "https://api.github.com/repos/PRJ4Code/wechat-channels-download-helper/releases/latest",
       {
         headers: { Accept: "application/vnd.github+json" },
         signal: controller.signal,
@@ -70,35 +70,35 @@ export default defineConfig(async () => {
   const releaseData = await fetchReleaseData();
   /* const releaseData = {
     tag: "v260531",
-    url: "https://github.com/litaoo/wx_channels_download/releases/tag/v260531",
+    url: "https://github.com/litaoo/wechat-channels-download-helper/releases/tag/v260531",
     assets: [
-      { name: "wx_video_download_v260531_darwin_arm64.zip", url: "https://example.com/darwin_arm64.zip", size: 8_388_608 },
-      { name: "wx_video_download_v260531_darwin_x86_64.zip", url: "https://example.com/darwin_x86_64.zip", size: 8_500_000 },
-      { name: "wx_video_download_v260531_windows_x86_64.zip", url: "https://example.com/windows_x86_64.zip", size: 7_200_000 },
-      { name: "wx_video_download_safe_v260531_windows_x86_64.zip", url: "https://example.com/safe_windows_x86_64.zip", size: 14_000_000 },
-      { name: "wx_video_download_v260531_windows_arm64.zip", url: "https://example.com/windows_arm64.zip", size: 6_800_000 },
-      { name: "wx_video_download_v260531_linux_x86_64.tar.gz", url: "https://example.com/linux_x86_64.tar.gz", size: 12_000_000 },
-      { name: "wx_video_download_v260531_linux_arm64.tar.gz", url: "https://example.com/linux_arm64.tar.gz", size: 11_500_000 },
+      { name: "wechat-channels-download-helper_v260531_darwin_arm64.zip", url: "https://example.com/darwin_arm64.zip", size: 8_388_608 },
+      { name: "wechat-channels-download-helper_v260531_darwin_x86_64.zip", url: "https://example.com/darwin_x86_64.zip", size: 8_500_000 },
+      { name: "wechat-channels-download-helper_v260531_windows_x86_64.zip", url: "https://example.com/windows_x86_64.zip", size: 7_200_000 },
+      { name: "wechat-channels-download-helper_safe_v260531_windows_x86_64.zip", url: "https://example.com/safe_windows_x86_64.zip", size: 14_000_000 },
+      { name: "wechat-channels-download-helper_v260531_windows_arm64.zip", url: "https://example.com/windows_arm64.zip", size: 6_800_000 },
+      { name: "wechat-channels-download-helper_v260531_linux_x86_64.tar.gz", url: "https://example.com/linux_x86_64.tar.gz", size: 12_000_000 },
+      { name: "wechat-channels-download-helper_v260531_linux_arm64.tar.gz", url: "https://example.com/linux_arm64.tar.gz", size: 11_500_000 },
     ],
   }; */
 
   return {
     lang: "zh-CN",
-    title: "wx_channels_download",
-    description: "微信视频号下载工具文档",
-    base: "/wx_channels_download/",
+    title: "wechat-channels-download-helper",
+    description: "微信视频号下载助手文档",
+    base: "/wechat-channels-download-helper/",
     lastUpdated: true,
     head: [
       [
         "link",
-        { rel: "shortcut icon", href: "/wx_channels_download/favicon.png" },
+        { rel: "shortcut icon", href: "/wechat-channels-download-helper/favicon.png" },
       ],
       [
         "link",
         {
           rel: "icon",
           type: "image/png",
-          href: "/wx_channels_download/favicon.png",
+          href: "/wechat-channels-download-helper/favicon.png",
         },
       ],
     ],
@@ -239,7 +239,7 @@ export default defineConfig(async () => {
       socialLinks: [
         {
           icon: "github",
-          link: "https://github.com/ltaoo/wx_channels_download",
+          link: "https://github.com/PRJ4Code/wechat-channels-download-helper",
         },
       ],
       outline: "deep",

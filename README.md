@@ -1,4 +1,4 @@
-# 微信视频号下载器
+# 微信视频号下载助手（wechat-channels-download-helper）
 
 开源、轻量、开箱即用的微信视频号视频下载工具，支持 Windows、macOS 和 Linux。无需复杂配置，启动后自动安装证书、配置代理并注入下载按钮，在视频号页面即可一键下载视频。
 
@@ -17,7 +17,7 @@
 
 ## 下载安装
 
-前往 [Releases](https://github.com/ltaoo/wx_channels_download/releases) 下载对应平台的构建包：
+前往 [Releases](https://github.com/PRJ4Code/wechat-channels-download-helper/releases) 下载对应平台的构建包：
 
 | 平台 | 文件后缀 |
 | --- | --- |
@@ -31,15 +31,15 @@
 
 ### Windows
 
-解压后直接双击运行 `wx_video_download.exe`（首次运行会弹出 UAC 管理员授权窗口，请选择「是」）。也可以直接下载单文件 `.exe` 运行，无需额外配置。
+解压后直接双击运行 `wechat-channels-download-helper.exe`（首次运行会弹出 UAC 管理员授权窗口，请选择「是」）。也可以直接下载单文件 `.exe` 运行，无需额外配置。
 
 首次打开会自动安装根证书并设置系统代理，终端提示「代理服务启动成功」后即可使用。
 
 ### macOS
 
 ```sh
-chmod +x ./wx_video_download
-sudo ./wx_video_download
+chmod +x ./wechat-channels-download-helper
+sudo ./wechat-channels-download-helper
 ```
 
 如果系统提示「文件不能打开」，请到「系统设置 → 隐私与安全性」中允许来自未签名开发者的应用。完成首次授权后，后续可直接双击运行。详细说明见 [macOS 运行文档](./docs/guide/start.md#macos)。
@@ -47,8 +47,8 @@ sudo ./wx_video_download
 ### Linux
 
 ```sh
-chmod +x ./wx_video_download
-sudo ./wx_video_download
+chmod +x ./wechat-channels-download-helper
+sudo ./wechat-channels-download-helper
 ```
 
 根据系统发行版安装根证书，步骤见 [手动安装根证书](./docs/guide/certificate.md)。
@@ -94,7 +94,7 @@ sudo ./wx_video_download
 在管理页面「账号批量」的「下载目录（可选）」中填写本次任务的下载目录；留空则使用全局下载目录。命令行批量下载可使用 `--download-dir` 参数：
 
 ```sh
-wx_video_download batch --file accounts.txt --download-dir "D:/视频号下载"
+wechat-channels-download-helper batch --file accounts.txt --download-dir "D:/视频号下载"
 ```
 
 **方式三：修改配置文件**
@@ -150,7 +150,7 @@ sph123@finder
 **使用命令行：**
 
 ```sh
-wx_video_download batch --file accounts.txt
+wechat-channels-download-helper batch --file accounts.txt
 ```
 
 可选参数 `--download-dir`、`--max-videos`、`--sequential`、`--no-wait` 等，详见[多账号批量下载文档](./docs/feature/wxchannels/batch.md#按文本批量下载多个账号)。
@@ -173,7 +173,7 @@ wx_video_download batch --file accounts.txt
 - [MCP 服务](./docs/feature/mcp.md)
 - [命令行用法](./docs/cli/)
 - [Docker 使用](./docs/guide/docker.md)
-- [完整文档](https://ltaoo.github.io/wx_channels_download/)
+- [完整文档](https://github.com/PRJ4Code/wechat-channels-download-helper/tree/main/docs/)
 
 ## 鸣谢
 

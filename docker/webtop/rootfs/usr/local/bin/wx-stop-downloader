@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WX_HOME="${WX_VIDEO_HOME:-/config/wx_video_download}"
-PID_FILE="${WX_HOME}/wx_video_download.pid"
-WX_BIN="${WX_HOME}/wx_video_download"
+WX_HOME="${WX_VIDEO_HOME:-/config/wechat-channels-download-helper}"
+PID_FILE="${WX_HOME}/wechat-channels-download-helper.pid"
+WX_BIN="${WX_HOME}/wechat-channels-download-helper"
 
 if [ -s "$PID_FILE" ]; then
     pid="$(cat "$PID_FILE")"
@@ -14,4 +14,4 @@ if [ -s "$PID_FILE" ]; then
 fi
 
 pkill -TERM -f "^${WX_BIN}( |$)" >/dev/null 2>&1 || true
-echo "wx_video_download stopped."
+echo "wechat-channels-download-helper stopped."

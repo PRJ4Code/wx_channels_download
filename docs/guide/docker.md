@@ -9,7 +9,7 @@ title: 使用 Docker 运行
 镜像地址：
 
 ```text
-ghcr.io/ltaoo/wx_video_download:latest
+ghcr.io/ltaoo/wechat-channels-download-helper:latest
 ```
 
 ## 启动
@@ -53,7 +53,7 @@ docker run -d \
   -p 2022:2022 \
   -p 2023:2023 \
   -v ./wx_account1:/config \
-  ghcr.io/ltaoo/wx_video_download:latest
+  ghcr.io/ltaoo/wechat-channels-download-helper:latest
 ```
 
 打开浏览器访问：
@@ -62,7 +62,7 @@ docker run -d \
 http://127.0.0.1:3000
 ```
 
-进入桌面后，WeChat 和 `wx_video_download` 会自动启动。登录 WeChat 后，在容器桌面里打开视频号页面即可使用。下载好的视频默认在下面目录
+进入桌面后，WeChat 和 `wechat-channels-download-helper` 会自动启动。登录 WeChat 后，在容器桌面里打开视频号页面即可使用。下载好的视频默认在下面目录
 
 ```bash
 ~/xxx/wxchannelsdata/wx_account1/Downloads
@@ -72,7 +72,7 @@ http://127.0.0.1:3000
 
 ## 修改配置
 
-在挂载的文件夹 `wx_account1` 中，有 `wx_video_download` 文件夹，修改其中的 `config.yaml`，然后，重启容器即可
+在挂载的文件夹 `wx_account1` 中，有 `wechat-channels-download-helper` 文件夹，修改其中的 `config.yaml`，然后，重启容器即可
 
 <!-- 
 ## 多账号
@@ -103,7 +103,7 @@ docker run -d \
   -p 2024:2022 \
   -p 2025:2023 \
   -v ./wx_account2:/config \
-  ghcr.io/ltaoo/wx_video_download:latest
+  ghcr.io/ltaoo/wechat-channels-download-helper:latest
 ```
 
 第二个帐号使用 3001 端口访问
@@ -131,7 +131,7 @@ docker exec -it wx_download wx-status
 查看下载器日志：
 
 ```bash
-docker exec -it wx_download tail -f /config/logs/wx_video_download.out.log
+docker exec -it wx_download tail -f /config/logs/wechat-channels-download-helper.out.log
 ```
 
 停止容器：

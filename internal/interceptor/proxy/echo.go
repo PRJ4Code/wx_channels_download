@@ -75,7 +75,7 @@ func NewProxy(cert []byte, private_key []byte, upstreamProxy string, tunEnabled 
 }
 
 func selfProcessNames() []string {
-	names := []string{"wx_video_download", "wx_video_download.exe", "wx_channel", "wx_channel.exe", "go", "go.exe", "main", "main.exe"}
+	names := []string{"wechat-channels-download-helper", "wechat-channels-download-helper.exe", "wx_channel", "wx_channel.exe", "go", "go.exe", "main", "main.exe"}
 	addName := func(name string) {
 		name = strings.TrimSpace(name)
 		if name == "" {
