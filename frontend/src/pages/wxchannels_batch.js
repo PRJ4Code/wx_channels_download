@@ -127,7 +127,6 @@ function WXChannelsBatchJobAccounts(props) {
   return View({ class: "wx-batch-account-list", attributes: { n: "wx-batch-account-list" } }, [
     For({
       each: vm$.state.accounts,
-      key: "input",
       render(account_) {
         const account = account_ && account_.value !== undefined ? account_.value : account_;
         const stats = account_stats_text(account);
