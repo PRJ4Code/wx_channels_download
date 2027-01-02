@@ -140,9 +140,9 @@ export function WXChannelsBatchViewModel(props) {
         accounts_text_.as(String(value || ""));
       },
     }),
-    input_accounts_file$: new Timeless.vm.InputCore({
-      type: "file",
-      allowClear: false,
+    input_accounts_file$: new Timeless.vm.FilePickerCore({
+      accept: ".txt,text/plain",
+      multiple: false,
     }),
     input_download_dir$: new Timeless.vm.InputCore({
       defaultValue: "",
@@ -355,19 +355,26 @@ export function WXChannelsBatchViewModel(props) {
     }
   }
 
-  function import_file(event) {
+  function handle_file_change(event) {
     const target = event && event.target;
     const element = target && typeof target.get$elm === "function" ? target.get$elm() : target;
-    const file = element && element.files && element.files[0];
+    const files = element && element.files ? Array.from(element.files) : [];
+    if (element && "value" in element) element.value = "";
+    if (files.length === 0) return false;
+    import_files(files);
+    return true;
+  }
+
+  function import_files(files) {
+    const list = Array.from(files || []);
+    const file = list[0];
     if (!file) return;
     const finish = (text) => {
       set_accounts_text(text);
       error_.as("");
-      if (element && "value" in element) element.value = "";
     };
     const fail = (err) => {
       error_.as(`读取文件失败：${(err && err.message) || err}`);
-      if (element && "value" in element) element.value = "";
     };
     if (typeof file.text === "function") {
       file.text().then(finish).catch(fail);
@@ -416,7 +423,7 @@ export function WXChannelsBatchViewModel(props) {
       accountStageLabel: account_stage_label,
       cancelCurrent: cancel_current,
       destroy,
-      importFile: import_file,
+      handleFileChange: handle_file_change,
       ready,
       refreshCurrent: refresh_current,
       submit,

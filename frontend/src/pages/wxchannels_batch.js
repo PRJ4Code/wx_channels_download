@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button, Checkbox, Input, Textarea } from "../dmui.js";
+import { Alert, AlertDescription, AlertTitle, Button, Checkbox, FilePicker, Input, Textarea } from "../dmui.js";
 import { WXChannelsBatchViewModel } from "./wxchannels_batch.model.js";
 
 function account_display_name(account) {
@@ -42,18 +42,16 @@ function WXChannelsBatchForm(props) {
     ]),
     View({ class: "wx-batch-file-row" }, [
       View({ class: "wx-batch-label" }, ["从文本文件导入"]),
-      Input({
+      FilePicker({
         store: vm$.ui.input_accounts_file$,
-        class: "wx-batch-file-input",
-        rootClass: "wx-batch-file-input-root",
-        attributes: {
-          n: "wx-batch-file-input",
-          type: "file",
-          accept: ".txt,text/plain",
-          "aria-label": "选择账号文本文件",
-        },
+        name: "wx-batch-accounts-file",
+        class: "wx-batch-file-picker",
+        accept: ".txt,text/plain",
+        title: "选择账号文本文件",
+        hint: "或把 .txt 文件拖到这里",
+        inputLabel: "选择账号文本文件",
         onChange(event) {
-          vm$.methods.importFile(event);
+          vm$.methods.handleFileChange(event);
         },
       }),
     ]),

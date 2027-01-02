@@ -58,8 +58,28 @@
   gap: var(--dm-space-3);
 }
 
-.wx-batch-file-input {
+.wx-batch-file-picker {
+  flex: 1;
+  min-width: 240px;
+}
+
+.wx-batch-file-picker .dm-file-picker__drop-zone {
+  min-height: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--dm-space-2);
+  padding: var(--dm-space-2) var(--dm-space-3);
+  text-align: left;
+}
+
+.wx-batch-file-picker .dm-file-picker__icon {
+  display: none;
+}
+
+.wx-batch-file-picker .dm-file-picker__title {
   font-size: var(--dm-font-size-sm, 13px);
+  font-weight: var(--dm-font-weight-medium, 500);
 }
 
 .wx-batch-options {
